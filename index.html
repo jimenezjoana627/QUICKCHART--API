@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>QuickChart Builder</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="page">
+    <h1>QuickChart Builder</h1>
+    <p>Create Chart.js configs and render them via the QuickChart API.</p>
+
+    <div class="card grid">
+      <div>
+        <label for="type">Chart Type</label>
+        <select id="type">
+          <option value="bar">bar</option>
+          <option value="line">line</option>
+          <option value="pie">pie</option>
+          <option value="doughnut">doughnut</option>
+          <option value="radar">radar</option>
+        </select>
+      </div>
+      <div>
+        <label for="width">Width (px)</label>
+        <input id="width" type="number" value="600" min="100" />
+      </div>
+      <div>
+        <label for="height">Height (px)</label>
+        <input id="height" type="number" value="350" min="100" />
+      </div>
+    </div>
+
+    <div class="card card-config">
+      <div class="config-header">
+        <label for="config">Chart.js Config</label>
+        <button id="toggle-config" class="ghost">Show config</button>
+      </div>
+      <textarea id="config" class="hidden">{
+  type: 'radar',
+  data: {
+    labels: ['Q1', 'Q2', 'Q3', 'Q4'],
+    datasets: [
+      { label: 'Users', backgroundColor: '#2563eb', data: [50, 60, 70, 180] },
+      { label: 'Revenue', backgroundColor: '#10b981', data: [100, 200, 300, 400] }
+    ]
+  },
+  options: {
+    plugins: { legend: { position: 'bottom' } },
+    scales: { y: { beginAtZero: true } }
+  }
+}</textarea>
+      <div class="config-actions">
+        <button id="render">Render Chart</button>
+        <span id="status"></span>
+      </div>
+    </div>
+
+    <div class="card preview">
+      <div class="url hidden" id="url"></div>
+      <img id="chart" alt="Chart preview will appear here" />
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+
